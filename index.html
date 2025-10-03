@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pediatric ETT Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f9ff; /* soft pastel background */
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #5c4d7d; /* pastel purple */
+    }
+    label {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    input[type=number] {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 20px;
+      border: none;
+      border-radius: 8px;
+      background: #a5c9ca; /* pastel teal */
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #7fb3b5;
+    }
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #faf3dd; /* pastel yellow */
+      text-align: left;
+    }
+    .result {
+      font-size: 20px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pediatric ETT Calculator</h1>
+    <label for="age">Age (years)</label>
+    <input type="number" id="age" min="0" step="0.1" placeholder="Enter age in years">
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result-box">
+      <div class="result">Cuffed ETT (mm): <span id="cuffed">—</span></div>
+      <div class="result">Uncuffed ETT (mm): <span id="uncuffed">—</span></div>
+      <div class="result">Depth at Lips (cm): <span id="depth">—</span></div>
+    </div>
+  </div>
+
+  <script>
+    function cuffedSize(age) { return age/4 + 3.5; }
+    function uncuffedSize(age) { return age/4 + 4.0; }
+    function depthByAge(age) { return age/2 + 12; }
+
+    function roundETT(x) {
+      let base = Math.floor(x);
+      let frac = x - base;
+      if (frac <= 0.25) return base;
+      if (frac <= 0.75) return base + 0.5;
+      return base + 1;
+    }
+
+    function calculate() {
+      let age = parseFloat(document.getElementById('age').value);
+      if (isNaN(age)) {
+        alert("Please enter a valid age.");
+        return;
+      }
+      if (age < 1 || age > 15) {
+        alert("Age is out of supported range (1–15 years).");
+        document.getElementById('cuffed').textContent = '—';
+        document.getElementById('uncuffed').textContent = '—';
+        document.getElementById('depth').textContent = '—';
+        return;
+      }
+
+      let cuffed = roundETT(cuffedSize(age));
+      let uncuffed = roundETT(uncuffedSize(age));
+      let depth = depthByAge(age).toFixed(1);
+
+      document.getElementById('cuffed').textContent = cuffed;
+      document.getElementById('uncuffed').textContent = uncuffed;
+      document.getElementById('depth').textContent = depth;
+    }
+  </script>
+</body>
+</html>
